@@ -18,6 +18,34 @@ you watch the delivered video once
 
 The presenter's recorded audio is fixed, so **everything else is timed to it**.
 
+Three finished reels, with the files that built them, are listed in [samples/README.md](samples/README.md).
+The videos are in the [sample release](https://github.com/Tomar606/manim-video-solution-generator/releases/tag/samples-2026-10-26).
+
+## Design decisions
+
+- **Exact diagrams are drawn, never generated.** Circuits, apparatus, mechanisms and graphs are SVG/HTML
+  elements or Manim renders, because a student has to reproduce them in the exam. Generated video (Veo) is
+  used only for atmosphere: a place, an era, a feeling.
+- **Eight checks run behind one command.** `tools/gates.py` covers preflight, the answer page, dashes, output
+  layout, the presenter's shape and face, the Veo clips and loudness. It exits with an error if any check
+  fails, and delivery stops there.
+- **A skipped check is not a pass.** Skips print their reason and are counted separately.
+- **A person approves the frames before the render.** The review page shows every frame with its narration, and
+  the notes written on it come back as one block of text.
+- **The plan is the source of truth.** Each reel has a Python generator that writes a JSON plan, and every later
+  step reads that plan. A fix goes into the generator, not into the rendered output.
+
+## Stack
+
+| Part | Built with |
+|---|---|
+| Graphics | HTML and CSS drawn frame by frame in headless Chromium (Playwright), KaTeX for formulae |
+| Compositing and encoding | Python, NumPy, Pillow, ffmpeg |
+| Captions | OpenAI Whisper word timings, with a fallback that aligns to pauses in the audio |
+| Generated footage | Google Veo through Flow, driven by a Chrome extension |
+| Automatic checks | facenet-pytorch for the presenter's face, RapidOCR for stray text in clips |
+| Rendering elsewhere | a shared-folder job queue, described in [RENDER_FARM.md](RENDER_FARM.md) |
+
 ## Start here
 
 | You want to | Read |
