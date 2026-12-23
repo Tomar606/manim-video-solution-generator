@@ -88,6 +88,19 @@ page as a file, give it to Claude. It is appended to the delivered video with no
 
 A re-delivery keeps the previous file in `projects/<id>/final/previous_1.mp4`.
 
+## Tests
+
+The caption and text checks have unit tests that need only Python and pytest, and they run in CI on every push:
+
+```
+pip install pytest
+python -m pytest -q
+```
+
+They cover caption timing (aligning lines to spoken words in either script, splitting long cues, keeping
+captions from overlapping), caption clean-up (subscripts, English words kept in Latin), and the gate that
+refuses on-screen em and en dashes. The video, face and OCR gates need media and models and are not covered.
+
 ## Repository
 
 | Path | What |
@@ -99,6 +112,7 @@ A re-delivery keeps the previous file in `projects/<id>/final/previous_1.mp4`.
 | `library/` | licensed photos, plates, fonts, textures, sound effects, icons, each with its licence record |
 | `projects/<id>/` | one reel's inputs: meta, captions, prompts, answer page, review page |
 | `src/` | shared modules the tools import (Flow bridge, delogo, LLM access) |
+| `tests/` | unit tests for the caption and text tools |
 
 Older tracks (the Manim PYQ track, the reels track, the all-Veo route) were retired on 26 Oct 2026. They
 are preserved at the git tag `archive/pre-kit`.
